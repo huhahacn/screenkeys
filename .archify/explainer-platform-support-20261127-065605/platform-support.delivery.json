@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "40031a17-4ba4-4cb5-838a-5a653f13ce31",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-platform-support-20261127-065605\\candidate.archify.md",
+  "output": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-platform-support-20261127-065605\\platform-support.html",
+  "specification": {
+    "sha256": "ddaca201cc6c573ea9cc204bf7d075014a22b1dbac0e38f9b04d07b44694d4aa",
+    "bytes": 3749
+  },
+  "artifact": {
+    "sha256": "5379808f97565292b0bf4f47a2298114d327234b31e982c2d6c5bb2942dd2163",
+    "bytes": 162900
+  },
+  "explainer": {
+    "preparedSha256": "7b73709a9b58df2b83252d4ad7562b53cf0dea59e76520bb26f116e698ebf622",
+    "dependencies": []
+  }
+}

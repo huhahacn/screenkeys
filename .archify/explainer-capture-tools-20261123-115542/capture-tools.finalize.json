@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "startedAt": "2026-11-23T03:57:23.778Z",
+  "specification": {
+    "path": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-capture-tools-20261123-115542\\candidate.archify.md",
+    "sha256": "30a1491719ad42a871bd963899c1c6c06c451347cf55383c038886afbb8870b0",
+    "bytes": 3410
+  },
+  "artifact": {
+    "path": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-capture-tools-20261123-115542\\capture-tools.html",
+    "sha256": "b085a7fa1ffe2671d7bcfb71e7a7180d43d5dc86703d2d8981d336ce8eb9d0cd",
+    "bytes": 546596
+  },
+  "stages": {
+    "browser-check": {
+      "status": "not-run",
+      "execution": "not-requested"
+    },
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\liull\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "explainer",
+        "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-capture-tools-20261123-115542\\candidate.archify.md",
+        "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-capture-tools-20261123-115542\\capture-tools.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "30a1491719ad42a871bd963899c1c6c06c451347cf55383c038886afbb8870b0",
+          "bytes": 3410
+        },
+        "validation": {
+          "checksPassed": 4,
+          "checkCount": 4,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 608,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\liull\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "explainer",
+        "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-capture-tools-20261123-115542\\candidate.archify.md",
+        "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-capture-tools-20261123-115542\\capture-tools.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "4453b286-461d-498e-9719-9f23759a8b67",
+        "ok": true,
+        "command": "deliver",
+        "type": "explainer",
+        "input": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-capture-tools-20261123-115542\\candidate.archify.md",
+        "output": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-capture-tools-20261123-115542\\capture-tools.html",
+        "explainer": {
+          "preparedSha256": "ca2522dd05538ed623353e6d349f1132317588fefbeeb56064dadde7f9035fa5",
+          "dependencies": [
+            {
+              "kind": "diagram-spec",
+              "id": "capture-flow",
+              "inline": true,
+              "sha256": "89d20cbfe598a68b799bea383be4566deb2f2952e008372a113ebfe15afcc1bf",
+              "bytes": 1121
+            }
+          ]
+        },
+        "specification": {
+          "sha256": "30a1491719ad42a871bd963899c1c6c06c451347cf55383c038886afbb8870b0",
+          "bytes": 3410
+        },
+        "artifact": {
+          "sha256": "b085a7fa1ffe2671d7bcfb71e7a7180d43d5dc86703d2d8981d336ce8eb9d0cd",
+          "bytes": 546596
+        },
+        "validation": {
+          "checksPassed": 4,
+          "checkCount": 4,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 259,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\liull\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "check",
+        "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-capture-tools-20261123-115542\\capture-tools.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-capture-tools-20261123-115542\\capture-tools.html",
+        "family": "explainer",
+        "artifact": {
+          "sha256": "b085a7fa1ffe2671d7bcfb71e7a7180d43d5dc86703d2d8981d336ce8eb9d0cd",
+          "bytes": 546596
+        },
+        "checks": [
+          {
+            "name": "explainer_structure",
+            "ok": true,
+            "details": [
+              "43 unique DOM IDs"
+            ]
+          },
+          {
+            "name": "explainer_payload_identity",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "explainer_dependencies",
+            "ok": true,
+            "details": [
+              "1 frozen dependencies"
+            ]
+          },
+          {
+            "name": "explainer_native_diagrams",
+            "ok": true,
+            "details": [
+              "capture-flow: pass"
+            ]
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "issues": [],
+          "nativeDiagrams": [
+            {
+              "id": "capture-flow",
+              "receipt": {
+                "ok": true,
+                "file": "C:\\Users\\liull\\AppData\\Local\\Temp\\archify-explainer-check-fBAx8w\\child.html",
+                "artifact": {
+                  "sha256": "c551b45f49a3f709f3c8e3df521c6548f0b6b3c0ca4ac2fc264d4ed67794b1ec",
+                  "bytes": 832211
+                },
+                "checks": [
+                  {
+                    "name": "single_svg",
+                    "ok": true,
+                    "details": [
+                      "found 1 <svg> block(s)"
+                    ]
+                  },
+                  {
+                    "name": "finite_svg",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "orthogonal_arrows",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "label_route_clearance",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_crossings",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_corridors",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "container_border_runs",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "route_rhythm",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "legend_clearance",
+                    "ok": true,
+                    "details": []
+                  }
+                ],
+                "composition": {
+                  "schemaVersion": 1,
+                  "profile": "showcase",
+                  "status": "pass",
+                  "summary": {
+                    "errors": 0,
+                    "warnings": 0
+                  },
+                  "metrics": {
+                    "properCrossings": 0,
+                    "resolvedCrossovers": 0,
+                    "ambiguousCorridors": 0,
+                    "arrowheadCollisions": 0,
+                    "containerBorderRuns": 0,
+                    "labelRouteClearanceIssues": 0,
+                    "labelCanvasOverflowIssues": 0,
+                    "minLabelRouteClearance": 22,
+                    "desktopReadabilityIssues": 0,
+                    "viewportHeightIssues": 0,
+                    "minProjectedNodeTextPx": 8,
+                    "maxBends": 0,
+                    "routesOverSuggestedBends": 0,
+                    "maxStretch": 1,
+                    "routesOverSuggestedStretch": 0,
+                    "minSegmentPx": 8,
+                    "minInteriorSegmentPx": null,
+                    "shortSegmentCount": 2,
+                    "shortEndpointSegmentCount": 2,
+                    "shortInteriorSegmentCount": 0,
+                    "microSegmentCount": 0
+                  },
+                  "suggestedLimits": {
+                    "bendsPerRelationship": 2,
+                    "stretch": 1.35,
+                    "segmentPx": 16,
+                    "microSegmentPx": 8
+                  },
+                  "routeReview": {
+                    "crossings": [],
+                    "detours": []
+                  },
+                  "leadingSpace": {
+                    "measured": false,
+                    "reviewSuggested": false
+                  },
+                  "desktopReadability": {
+                    "budgetBasis": "legacy-930",
+                    "readerContract": "declared-wide-v1",
+                    "availableDiagramWidth": 930,
+                    "actualBudgetPx": 930,
+                    "limit": "legacy",
+                    "requestedTargetPx": null,
+                    "requestedTargetMet": null,
+                    "hardFloorPx": 6,
+                    "hardFloorMet": true,
+                    "minimumOwner": {
+                      "kind": "edge",
+                      "id": "rec-to-stop-1",
+                      "from": "rec",
+                      "to": "stop"
+                    },
+                    "minimumSourceTextPx": 8,
+                    "minimumProjectedTextPx": 8,
+                    "semanticTextCount": 11
+                  },
+                  "issues": []
+                }
+              }
+            }
+          ]
+        },
+        "diagnostics": [],
+        "provenance": "current",
+        "deliveryReceiptId": "4453b286-461d-498e-9719-9f23759a8b67"
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  },
+  "diagnostics": [],
+  "evidence": {
+    "receipt": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-capture-tools-20261123-115542\\capture-tools.finalize.json",
+    "summaryReceipt": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-capture-tools-20261123-115542\\capture-tools.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "finishedAt": "2026-11-23T03:57:24.832Z",
+  "durationMs": 1053,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-19T07:19:56.394Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

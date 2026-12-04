@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "9395b558-284c-44a9-aa0b-42db92cf736e",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-feishu-hotkey-20261125-123000\\candidate.archify.md",
+  "output": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-feishu-hotkey-20261125-123000\\feishu-hotkey-diagnosis.html",
+  "specification": {
+    "sha256": "6eea9ee4fb60116c5d89c8f10e4db97dc6218e26c152d36fa76c5c4bf3c02d33",
+    "bytes": 2820
+  },
+  "artifact": {
+    "sha256": "7ccc50e8c942fc92d52cf86836667dd886505482d1146eb930e0b9e37a883cb0",
+    "bytes": 152588
+  },
+  "explainer": {
+    "preparedSha256": "da9f734efbb8e7f3a29fd06bbfb937d726986104c1fc592e7df3affb68ec3b73",
+    "dependencies": []
+  }
+}

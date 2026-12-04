@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "startedAt": "2026-11-26T23:17:36.086Z",
+  "specification": {
+    "path": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-platform-support-20261127-065605\\candidate.archify.md",
+    "sha256": "ddaca201cc6c573ea9cc204bf7d075014a22b1dbac0e38f9b04d07b44694d4aa",
+    "bytes": 3749
+  },
+  "artifact": {
+    "path": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-platform-support-20261127-065605\\platform-support.html",
+    "sha256": "5379808f97565292b0bf4f47a2298114d327234b31e982c2d6c5bb2942dd2163",
+    "bytes": 162900
+  },
+  "stages": {
+    "browser-check": {
+      "status": "not-run",
+      "execution": "not-requested"
+    },
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\liull\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "explainer",
+        "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-platform-support-20261127-065605\\candidate.archify.md",
+        "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-platform-support-20261127-065605\\platform-support.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "ddaca201cc6c573ea9cc204bf7d075014a22b1dbac0e38f9b04d07b44694d4aa",
+          "bytes": 3749
+        },
+        "validation": {
+          "checksPassed": 4,
+          "checkCount": 4,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 460,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\liull\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "explainer",
+        "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-platform-support-20261127-065605\\candidate.archify.md",
+        "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-platform-support-20261127-065605\\platform-support.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "40031a17-4ba4-4cb5-838a-5a653f13ce31",
+        "ok": true,
+        "command": "deliver",
+        "type": "explainer",
+        "input": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-platform-support-20261127-065605\\candidate.archify.md",
+        "output": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-platform-support-20261127-065605\\platform-support.html",
+        "explainer": {
+          "preparedSha256": "7b73709a9b58df2b83252d4ad7562b53cf0dea59e76520bb26f116e698ebf622",
+          "dependencies": []
+        },
+        "specification": {
+          "sha256": "ddaca201cc6c573ea9cc204bf7d075014a22b1dbac0e38f9b04d07b44694d4aa",
+          "bytes": 3749
+        },
+        "artifact": {
+          "sha256": "5379808f97565292b0bf4f47a2298114d327234b31e982c2d6c5bb2942dd2163",
+          "bytes": 162900
+        },
+        "validation": {
+          "checksPassed": 4,
+          "checkCount": 4,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 176,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\liull\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "check",
+        "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-platform-support-20261127-065605\\platform-support.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-platform-support-20261127-065605\\platform-support.html",
+        "family": "explainer",
+        "artifact": {
+          "sha256": "5379808f97565292b0bf4f47a2298114d327234b31e982c2d6c5bb2942dd2163",
+          "bytes": 162900
+        },
+        "checks": [
+          {
+            "name": "explainer_structure",
+            "ok": true,
+            "details": [
+              "39 unique DOM IDs"
+            ]
+          },
+          {
+            "name": "explainer_payload_identity",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "explainer_dependencies",
+            "ok": true,
+            "details": [
+              "0 frozen dependencies"
+            ]
+          },
+          {
+            "name": "explainer_native_diagrams",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "issues": [],
+          "nativeDiagrams": []
+        },
+        "diagnostics": [],
+        "provenance": "current",
+        "deliveryReceiptId": "40031a17-4ba4-4cb5-838a-5a653f13ce31"
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  },
+  "diagnostics": [],
+  "evidence": {
+    "receipt": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-platform-support-20261127-065605\\platform-support.finalize.json",
+    "summaryReceipt": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-platform-support-20261127-065605\\platform-support.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "finishedAt": "2026-11-26T23:17:36.918Z",
+  "durationMs": 832,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-19T07:19:56.394Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

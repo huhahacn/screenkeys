@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "5d6e469d-5f49-4fe3-b158-5a5d903257c2",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-copy-paste-hold-20261202-083034\\candidate.archify.md",
+  "output": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-copy-paste-hold-20261202-083034\\copy-paste-hold.html",
+  "specification": {
+    "sha256": "8724776310799bcf332445c1e898af48a35ed6344870bc187a66fcaef507a9a2",
+    "bytes": 3780
+  },
+  "artifact": {
+    "sha256": "267fe88cef93181fe2b267334d54e6b98d07f5f71471475a2849f76150b6e87b",
+    "bytes": 541454
+  },
+  "explainer": {
+    "preparedSha256": "be47c614023872032fbd45a06c0769df9d765ecc3ab411af2b396d17fc58acc4",
+    "dependencies": [
+      {
+        "kind": "diagram-spec",
+        "id": "gesture",
+        "inline": true,
+        "sha256": "585e3724f949cf9d2397f8be4c5947f15c46c79951190380c94cbd3f8e618b90",
+        "bytes": 1192
+      }
+    ]
+  }
+}

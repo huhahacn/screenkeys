@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "ac99eb21-48f1-4027-8024-f821876243fc",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-popover-acceptance-20261125-061500\\candidate.archify.md",
+  "output": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-popover-acceptance-20261125-061500\\popover-acceptance.html",
+  "specification": {
+    "sha256": "144d16298f49ee231afd1e1ccac2f1a1e7008433c4c131fb62689c5b8abfde85",
+    "bytes": 2086
+  },
+  "artifact": {
+    "sha256": "42a1cb43963cce4a4cf6a5cd130c7eced3c993406abf4622be934e0f587d7598",
+    "bytes": 148333
+  },
+  "explainer": {
+    "preparedSha256": "96199f005667d1940f39a3b44fd37c1199150afb87daa741d4748da05a3d9319",
+    "dependencies": []
+  }
+}

@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "startedAt": "2026-12-02T01:23:22.594Z",
+  "specification": {
+    "path": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-copy-paste-hold-20261202-083034\\candidate.archify.md",
+    "sha256": "8724776310799bcf332445c1e898af48a35ed6344870bc187a66fcaef507a9a2",
+    "bytes": 3780
+  },
+  "artifact": {
+    "path": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-copy-paste-hold-20261202-083034\\copy-paste-hold.html",
+    "sha256": "267fe88cef93181fe2b267334d54e6b98d07f5f71471475a2849f76150b6e87b",
+    "bytes": 541454
+  },
+  "stages": {
+    "browser-check": {
+      "status": "not-run",
+      "execution": "not-requested"
+    },
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\liull\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "explainer",
+        "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-copy-paste-hold-20261202-083034\\candidate.archify.md",
+        "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-copy-paste-hold-20261202-083034\\copy-paste-hold.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "8724776310799bcf332445c1e898af48a35ed6344870bc187a66fcaef507a9a2",
+          "bytes": 3780
+        },
+        "validation": {
+          "checksPassed": 4,
+          "checkCount": 4,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 683,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\liull\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "explainer",
+        "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-copy-paste-hold-20261202-083034\\candidate.archify.md",
+        "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-copy-paste-hold-20261202-083034\\copy-paste-hold.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "5d6e469d-5f49-4fe3-b158-5a5d903257c2",
+        "ok": true,
+        "command": "deliver",
+        "type": "explainer",
+        "input": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-copy-paste-hold-20261202-083034\\candidate.archify.md",
+        "output": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-copy-paste-hold-20261202-083034\\copy-paste-hold.html",
+        "explainer": {
+          "preparedSha256": "be47c614023872032fbd45a06c0769df9d765ecc3ab411af2b396d17fc58acc4",
+          "dependencies": [
+            {
+              "kind": "diagram-spec",
+              "id": "gesture",
+              "inline": true,
+              "sha256": "585e3724f949cf9d2397f8be4c5947f15c46c79951190380c94cbd3f8e618b90",
+              "bytes": 1192
+            }
+          ]
+        },
+        "specification": {
+          "sha256": "8724776310799bcf332445c1e898af48a35ed6344870bc187a66fcaef507a9a2",
+          "bytes": 3780
+        },
+        "artifact": {
+          "sha256": "267fe88cef93181fe2b267334d54e6b98d07f5f71471475a2849f76150b6e87b",
+          "bytes": 541454
+        },
+        "validation": {
+          "checksPassed": 4,
+          "checkCount": 4,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 317,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\liull\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "check",
+        "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-copy-paste-hold-20261202-083034\\copy-paste-hold.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-copy-paste-hold-20261202-083034\\copy-paste-hold.html",
+        "family": "explainer",
+        "artifact": {
+          "sha256": "267fe88cef93181fe2b267334d54e6b98d07f5f71471475a2849f76150b6e87b",
+          "bytes": 541454
+        },
+        "checks": [
+          {
+            "name": "explainer_structure",
+            "ok": true,
+            "details": [
+              "42 unique DOM IDs"
+            ]
+          },
+          {
+            "name": "explainer_payload_identity",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "explainer_dependencies",
+            "ok": true,
+            "details": [
+              "1 frozen dependencies"
+            ]
+          },
+          {
+            "name": "explainer_native_diagrams",
+            "ok": true,
+            "details": [
+              "gesture: pass"
+            ]
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "issues": [],
+          "nativeDiagrams": [
+            {
+              "id": "gesture",
+              "receipt": {
+                "ok": true,
+                "file": "C:\\Users\\liull\\AppData\\Local\\Temp\\archify-explainer-check-hUgQSh\\child.html",
+                "artifact": {
+                  "sha256": "f1978ab8d627ee9edc013ca6d9bb3e0d3ed54b12bfa1c9937f203a9df86c5657",
+                  "bytes": 831891
+                },
+                "checks": [
+                  {
+                    "name": "single_svg",
+                    "ok": true,
+                    "details": [
+                      "found 1 <svg> block(s)"
+                    ]
+                  },
+                  {
+                    "name": "finite_svg",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "orthogonal_arrows",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "label_route_clearance",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_crossings",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_corridors",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "container_border_runs",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "route_rhythm",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "legend_clearance",
+                    "ok": true,
+                    "details": []
+                  }
+                ],
+                "composition": {
+                  "schemaVersion": 1,
+                  "profile": "showcase",
+                  "status": "pass",
+                  "summary": {
+                    "errors": 0,
+                    "warnings": 0
+                  },
+                  "metrics": {
+                    "properCrossings": 0,
+                    "resolvedCrossovers": 0,
+                    "ambiguousCorridors": 0,
+                    "arrowheadCollisions": 0,
+                    "containerBorderRuns": 0,
+                    "labelRouteClearanceIssues": 0,
+                    "labelCanvasOverflowIssues": 0,
+                    "minLabelRouteClearance": 27,
+                    "desktopReadabilityIssues": 0,
+                    "viewportHeightIssues": 0,
+                    "minProjectedNodeTextPx": 7.315634218289086,
+                    "maxBends": 0,
+                    "routesOverSuggestedBends": 0,
+                    "maxStretch": 1,
+                    "routesOverSuggestedStretch": 0,
+                    "minSegmentPx": 13,
+                    "minInteriorSegmentPx": null,
+                    "shortSegmentCount": 1,
+                    "shortEndpointSegmentCount": 1,
+                    "shortInteriorSegmentCount": 0,
+                    "microSegmentCount": 0
+                  },
+                  "suggestedLimits": {
+                    "bendsPerRelationship": 2,
+                    "stretch": 1.35,
+                    "segmentPx": 16,
+                    "microSegmentPx": 8
+                  },
+                  "routeReview": {
+                    "crossings": [],
+                    "detours": []
+                  },
+                  "leadingSpace": {
+                    "measured": false,
+                    "reviewSuggested": false
+                  },
+                  "desktopReadability": {
+                    "budgetBasis": "legacy-930",
+                    "readerContract": "declared-wide-v1",
+                    "availableDiagramWidth": 930,
+                    "actualBudgetPx": 930,
+                    "limit": "legacy",
+                    "requestedTargetPx": null,
+                    "requestedTargetMet": null,
+                    "hardFloorPx": 6,
+                    "hardFloorMet": true,
+                    "minimumOwner": {
+                      "kind": "edge",
+                      "id": "action-to-reset-1",
+                      "from": "action",
+                      "to": "reset"
+                    },
+                    "minimumSourceTextPx": 8,
+                    "minimumProjectedTextPx": 7.315634218289086,
+                    "semanticTextCount": 10
+                  },
+                  "issues": []
+                }
+              }
+            }
+          ]
+        },
+        "diagnostics": [],
+        "provenance": "current",
+        "deliveryReceiptId": "5d6e469d-5f49-4fe3-b158-5a5d903257c2"
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  },
+  "diagnostics": [],
+  "evidence": {
+    "receipt": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-copy-paste-hold-20261202-083034\\copy-paste-hold.finalize.json",
+    "summaryReceipt": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-copy-paste-hold-20261202-083034\\copy-paste-hold.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "finishedAt": "2026-12-02T01:23:23.826Z",
+  "durationMs": 1232,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-19T07:19:56.394Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

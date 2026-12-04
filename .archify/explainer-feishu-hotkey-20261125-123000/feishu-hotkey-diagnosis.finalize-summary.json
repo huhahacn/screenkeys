@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-feishu-hotkey-20261125-123000\\candidate.archify.md",
+    "sha256": "6eea9ee4fb60116c5d89c8f10e4db97dc6218e26c152d36fa76c5c4bf3c02d33",
+    "bytes": 2820
+  },
+  "artifact": {
+    "path": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-feishu-hotkey-20261125-123000\\feishu-hotkey-diagnosis.html",
+    "sha256": "7ccc50e8c942fc92d52cf86836667dd886505482d1146eb930e0b9e37a883cb0",
+    "bytes": 152588
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "not-run"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-feishu-hotkey-20261125-123000\\feishu-hotkey-diagnosis.finalize.json",
+    "summaryReceipt": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-feishu-hotkey-20261125-123000\\feishu-hotkey-diagnosis.finalize-summary.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-19T07:19:56.394Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 835,
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  }
+}

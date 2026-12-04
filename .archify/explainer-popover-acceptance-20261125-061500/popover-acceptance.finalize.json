@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "startedAt": "2026-11-24T22:18:28.492Z",
+  "specification": {
+    "path": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-popover-acceptance-20261125-061500\\candidate.archify.md",
+    "sha256": "144d16298f49ee231afd1e1ccac2f1a1e7008433c4c131fb62689c5b8abfde85",
+    "bytes": 2086
+  },
+  "artifact": {
+    "path": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-popover-acceptance-20261125-061500\\popover-acceptance.html",
+    "sha256": "42a1cb43963cce4a4cf6a5cd130c7eced3c993406abf4622be934e0f587d7598",
+    "bytes": 148333
+  },
+  "stages": {
+    "browser-check": {
+      "status": "not-run",
+      "execution": "not-requested"
+    },
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\liull\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "explainer",
+        "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-popover-acceptance-20261125-061500\\candidate.archify.md",
+        "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-popover-acceptance-20261125-061500\\popover-acceptance.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "144d16298f49ee231afd1e1ccac2f1a1e7008433c4c131fb62689c5b8abfde85",
+          "bytes": 2086
+        },
+        "validation": {
+          "checksPassed": 4,
+          "checkCount": 4,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 447,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\liull\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "explainer",
+        "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-popover-acceptance-20261125-061500\\candidate.archify.md",
+        "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-popover-acceptance-20261125-061500\\popover-acceptance.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "ac99eb21-48f1-4027-8024-f821876243fc",
+        "ok": true,
+        "command": "deliver",
+        "type": "explainer",
+        "input": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-popover-acceptance-20261125-061500\\candidate.archify.md",
+        "output": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-popover-acceptance-20261125-061500\\popover-acceptance.html",
+        "explainer": {
+          "preparedSha256": "96199f005667d1940f39a3b44fd37c1199150afb87daa741d4748da05a3d9319",
+          "dependencies": []
+        },
+        "specification": {
+          "sha256": "144d16298f49ee231afd1e1ccac2f1a1e7008433c4c131fb62689c5b8abfde85",
+          "bytes": 2086
+        },
+        "artifact": {
+          "sha256": "42a1cb43963cce4a4cf6a5cd130c7eced3c993406abf4622be934e0f587d7598",
+          "bytes": 148333
+        },
+        "validation": {
+          "checksPassed": 4,
+          "checkCount": 4,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 166,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\liull\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "check",
+        "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-popover-acceptance-20261125-061500\\popover-acceptance.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-popover-acceptance-20261125-061500\\popover-acceptance.html",
+        "family": "explainer",
+        "artifact": {
+          "sha256": "42a1cb43963cce4a4cf6a5cd130c7eced3c993406abf4622be934e0f587d7598",
+          "bytes": 148333
+        },
+        "checks": [
+          {
+            "name": "explainer_structure",
+            "ok": true,
+            "details": [
+              "22 unique DOM IDs"
+            ]
+          },
+          {
+            "name": "explainer_payload_identity",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "explainer_dependencies",
+            "ok": true,
+            "details": [
+              "0 frozen dependencies"
+            ]
+          },
+          {
+            "name": "explainer_native_diagrams",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "issues": [],
+          "nativeDiagrams": []
+        },
+        "diagnostics": [],
+        "provenance": "current",
+        "deliveryReceiptId": "ac99eb21-48f1-4027-8024-f821876243fc"
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  },
+  "diagnostics": [],
+  "evidence": {
+    "receipt": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-popover-acceptance-20261125-061500\\popover-acceptance.finalize.json",
+    "summaryReceipt": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-popover-acceptance-20261125-061500\\popover-acceptance.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "finishedAt": "2026-11-24T22:18:29.315Z",
+  "durationMs": 822,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-19T07:19:56.394Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

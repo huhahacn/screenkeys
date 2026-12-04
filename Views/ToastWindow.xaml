@@ -1,0 +1,26 @@
+<Window x:Class="ScreenKeys.Views.ToastWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ScreenKeysToast"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        ResizeMode="NoResize"
+        SizeToContent="WidthAndHeight"
+        Focusable="False"
+        FontFamily="Microsoft YaHei UI">
+    <Border x:Name="ToastBorder"
+            Background="#E61B1B1F"
+            CornerRadius="12"
+            BorderBrush="#44FFFFFF"
+            BorderThickness="1"
+            Padding="14,7">
+        <TextBlock x:Name="ToastText"
+                   Text=""
+                   Foreground="White"
+                   FontSize="13" />
+    </Border>
+</Window>

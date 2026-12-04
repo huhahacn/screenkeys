@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "a368011e-7cda-49b1-a409-5c3169769f72",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-hold-keyboard-fullkbd-20261204-121803\\candidate.archify.md",
+  "output": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-hold-keyboard-fullkbd-20261204-121803\\hold-keyboard-fullkbd.html",
+  "specification": {
+    "sha256": "be6c22b9ba7d677acc3d657925561d637f01c46171615814eef1d38dad9771f9",
+    "bytes": 3857
+  },
+  "artifact": {
+    "sha256": "d88251a7f4016c540a1b280b515d18af37f82d22a1a36c7d3d6894e7fd275d15",
+    "bytes": 538280
+  },
+  "explainer": {
+    "preparedSha256": "f5ba7b47f363d7fa4ccd1c99ddda3929d613083b9e9b2fd9af4d8e1e422087be",
+    "dependencies": [
+      {
+        "kind": "diagram-spec",
+        "id": "gesture-flow",
+        "inline": true,
+        "sha256": "914e313761fd47b73938a3b025cb273c3df10f7de0560ca9686c0a34d83640be",
+        "bytes": 1023
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-copy-paste-hold-20261202-083034\\candidate.archify.md",
+    "sha256": "8724776310799bcf332445c1e898af48a35ed6344870bc187a66fcaef507a9a2",
+    "bytes": 3780
+  },
+  "artifact": {
+    "path": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-copy-paste-hold-20261202-083034\\copy-paste-hold.html",
+    "sha256": "267fe88cef93181fe2b267334d54e6b98d07f5f71471475a2849f76150b6e87b",
+    "bytes": 541454
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "not-run"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-copy-paste-hold-20261202-083034\\copy-paste-hold.finalize.json",
+    "summaryReceipt": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-copy-paste-hold-20261202-083034\\copy-paste-hold.finalize-summary.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-19T07:19:56.394Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 1232,
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  }
+}

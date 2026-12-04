@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "4453b286-461d-498e-9719-9f23759a8b67",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-capture-tools-20261123-115542\\candidate.archify.md",
+  "output": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-capture-tools-20261123-115542\\capture-tools.html",
+  "specification": {
+    "sha256": "30a1491719ad42a871bd963899c1c6c06c451347cf55383c038886afbb8870b0",
+    "bytes": 3410
+  },
+  "artifact": {
+    "sha256": "b085a7fa1ffe2671d7bcfb71e7a7180d43d5dc86703d2d8981d336ce8eb9d0cd",
+    "bytes": 546596
+  },
+  "explainer": {
+    "preparedSha256": "ca2522dd05538ed623353e6d349f1132317588fefbeeb56064dadde7f9035fa5",
+    "dependencies": [
+      {
+        "kind": "diagram-spec",
+        "id": "capture-flow",
+        "inline": true,
+        "sha256": "89d20cbfe598a68b799bea383be4566deb2f2952e008372a113ebfe15afcc1bf",
+        "bytes": 1121
+      }
+    ]
+  }
+}

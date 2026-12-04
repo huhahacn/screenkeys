@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-capture-tools-20261123-115542\\candidate.archify.md",
+    "sha256": "30a1491719ad42a871bd963899c1c6c06c451347cf55383c038886afbb8870b0",
+    "bytes": 3410
+  },
+  "artifact": {
+    "path": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-capture-tools-20261123-115542\\capture-tools.html",
+    "sha256": "b085a7fa1ffe2671d7bcfb71e7a7180d43d5dc86703d2d8981d336ce8eb9d0cd",
+    "bytes": 546596
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "not-run"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-capture-tools-20261123-115542\\capture-tools.finalize.json",
+    "summaryReceipt": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-capture-tools-20261123-115542\\capture-tools.finalize-summary.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-19T07:19:56.394Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 1053,
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  }
+}

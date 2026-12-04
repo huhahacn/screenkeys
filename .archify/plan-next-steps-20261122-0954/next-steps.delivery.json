@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "8e98f8d5-62e4-4322-9b29-ede281102bad",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "D:\\08_LabPrj\\00_screenkeys\\.archify\\plan-next-steps-20261122-0954\\candidate.archify.md",
+  "output": "D:\\08_LabPrj\\00_screenkeys\\.archify\\plan-next-steps-20261122-0954\\next-steps.html",
+  "specification": {
+    "sha256": "0a3689b774320474cbd635b351c255b44ac2df5e7f6467f78a14b41803b3ef90",
+    "bytes": 2264
+  },
+  "artifact": {
+    "sha256": "ad891a5462bdc3351562c753d6a7c635524ca09e8a68957453ee8a17ff234ba7",
+    "bytes": 533332
+  },
+  "explainer": {
+    "preparedSha256": "1f9982fbd9d0283f2d2268fdd63ea7b785da2d9a7bfbe6908ef16b7f2df8a68b",
+    "dependencies": [
+      {
+        "kind": "diagram-spec",
+        "id": "toggle-flow",
+        "inline": true,
+        "sha256": "d972b324955b4501d5fdb75a54ecd59840bb8a324f69607a96bc23a95ec4882a",
+        "bytes": 1204
+      }
+    ]
+  }
+}

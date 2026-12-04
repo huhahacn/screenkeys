@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "startedAt": "2026-11-25T04:27:21.934Z",
+  "specification": {
+    "path": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-feishu-hotkey-20261125-123000\\candidate.archify.md",
+    "sha256": "6eea9ee4fb60116c5d89c8f10e4db97dc6218e26c152d36fa76c5c4bf3c02d33",
+    "bytes": 2820
+  },
+  "artifact": {
+    "path": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-feishu-hotkey-20261125-123000\\feishu-hotkey-diagnosis.html",
+    "sha256": "7ccc50e8c942fc92d52cf86836667dd886505482d1146eb930e0b9e37a883cb0",
+    "bytes": 152588
+  },
+  "stages": {
+    "browser-check": {
+      "status": "not-run",
+      "execution": "not-requested"
+    },
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\liull\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "explainer",
+        "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-feishu-hotkey-20261125-123000\\candidate.archify.md",
+        "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-feishu-hotkey-20261125-123000\\feishu-hotkey-diagnosis.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "6eea9ee4fb60116c5d89c8f10e4db97dc6218e26c152d36fa76c5c4bf3c02d33",
+          "bytes": 2820
+        },
+        "validation": {
+          "checksPassed": 4,
+          "checkCount": 4,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 450,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\liull\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "explainer",
+        "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-feishu-hotkey-20261125-123000\\candidate.archify.md",
+        "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-feishu-hotkey-20261125-123000\\feishu-hotkey-diagnosis.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "9395b558-284c-44a9-aa0b-42db92cf736e",
+        "ok": true,
+        "command": "deliver",
+        "type": "explainer",
+        "input": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-feishu-hotkey-20261125-123000\\candidate.archify.md",
+        "output": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-feishu-hotkey-20261125-123000\\feishu-hotkey-diagnosis.html",
+        "explainer": {
+          "preparedSha256": "da9f734efbb8e7f3a29fd06bbfb937d726986104c1fc592e7df3affb68ec3b73",
+          "dependencies": []
+        },
+        "specification": {
+          "sha256": "6eea9ee4fb60116c5d89c8f10e4db97dc6218e26c152d36fa76c5c4bf3c02d33",
+          "bytes": 2820
+        },
+        "artifact": {
+          "sha256": "7ccc50e8c942fc92d52cf86836667dd886505482d1146eb930e0b9e37a883cb0",
+          "bytes": 152588
+        },
+        "validation": {
+          "checksPassed": 4,
+          "checkCount": 4,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 172,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\liull\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "check",
+        "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-feishu-hotkey-20261125-123000\\feishu-hotkey-diagnosis.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-feishu-hotkey-20261125-123000\\feishu-hotkey-diagnosis.html",
+        "family": "explainer",
+        "artifact": {
+          "sha256": "7ccc50e8c942fc92d52cf86836667dd886505482d1146eb930e0b9e37a883cb0",
+          "bytes": 152588
+        },
+        "checks": [
+          {
+            "name": "explainer_structure",
+            "ok": true,
+            "details": [
+              "24 unique DOM IDs"
+            ]
+          },
+          {
+            "name": "explainer_payload_identity",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "explainer_dependencies",
+            "ok": true,
+            "details": [
+              "0 frozen dependencies"
+            ]
+          },
+          {
+            "name": "explainer_native_diagrams",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "issues": [],
+          "nativeDiagrams": []
+        },
+        "diagnostics": [],
+        "provenance": "current",
+        "deliveryReceiptId": "9395b558-284c-44a9-aa0b-42db92cf736e"
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  },
+  "diagnostics": [],
+  "evidence": {
+    "receipt": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-feishu-hotkey-20261125-123000\\feishu-hotkey-diagnosis.finalize.json",
+    "summaryReceipt": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-feishu-hotkey-20261125-123000\\feishu-hotkey-diagnosis.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "finishedAt": "2026-11-25T04:27:22.770Z",
+  "durationMs": 835,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-19T07:19:56.394Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "6613068e-5433-4a51-b9f1-a9441f844905",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-feishu-record-final-20261125-143000\\candidate.archify.md",
+  "output": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-feishu-record-final-20261125-143000\\feishu-record-final.html",
+  "specification": {
+    "sha256": "e047c1d2d97387a126511f5e357b36e75f69737224518202ebf1b281abef0494",
+    "bytes": 2282
+  },
+  "artifact": {
+    "sha256": "914774bb80de9b18bdc0958e2e1262f698d23c7bf4594545ebd7495da93f4910",
+    "bytes": 147832
+  },
+  "explainer": {
+    "preparedSha256": "6a805737b978ea54c4873a58989747ebea8ce2692922b0c1bcc641703c2defc3",
+    "dependencies": []
+  }
+}

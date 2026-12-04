@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-hold-keyboard-fullkbd-20261204-121803\\candidate.archify.md",
+    "sha256": "be6c22b9ba7d677acc3d657925561d637f01c46171615814eef1d38dad9771f9",
+    "bytes": 3857
+  },
+  "artifact": {
+    "path": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-hold-keyboard-fullkbd-20261204-121803\\hold-keyboard-fullkbd.html",
+    "sha256": "d88251a7f4016c540a1b280b515d18af37f82d22a1a36c7d3d6894e7fd275d15",
+    "bytes": 538280
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "not-run"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-hold-keyboard-fullkbd-20261204-121803\\hold-keyboard-fullkbd.finalize.json",
+    "summaryReceipt": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-hold-keyboard-fullkbd-20261204-121803\\hold-keyboard-fullkbd.finalize-summary.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-19T07:19:56.394Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 1245,
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  }
+}

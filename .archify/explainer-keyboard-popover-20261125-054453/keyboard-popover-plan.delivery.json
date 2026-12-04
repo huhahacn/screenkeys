@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "8c885004-5e03-4253-9a19-1111df14d466",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-keyboard-popover-20261125-054453\\candidate.archify.md",
+  "output": "D:\\08_LabPrj\\00_screenkeys\\.archify\\explainer-keyboard-popover-20261125-054453\\keyboard-popover-plan.html",
+  "specification": {
+    "sha256": "ab3bc421df5b3e305f1207497edf077c15dad5e72ce4bb2ecbfab82dda6912fe",
+    "bytes": 3522
+  },
+  "artifact": {
+    "sha256": "1d49968be361ba821d67e5fabf65995e171c96cb4a41c13bfb99eb3b35a4ea28",
+    "bytes": 536397
+  },
+  "explainer": {
+    "preparedSha256": "9e6404876850f1f46a8db158e3ac185913b6fa528f088ee876709265ddf4ebca",
+    "dependencies": [
+      {
+        "kind": "diagram-spec",
+        "id": "ui-tree",
+        "inline": true,
+        "sha256": "d294d47354c4486bcfe53343ece4c2a892a410bddfb59e8f885c9a057b4761c0",
+        "bytes": 570
+      }
+    ]
+  }
+}

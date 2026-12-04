@@ -1,0 +1,31 @@
+<Window x:Class="ScreenKeys.Views.HotkeyEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="编辑按钮"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        SizeToContent="WidthAndHeight"
+        WindowStartupLocation="CenterOwner"
+        Background="#F21B1B1F"
+        FontFamily="Microsoft YaHei UI"
+        KeyDown="Window_KeyDown">
+    <Border BorderBrush="#44FFFFFF" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Width="340">
+            <TextBlock Text="按钮名称" Foreground="#AAA" FontSize="12" Margin="0,0,0,4" />
+            <TextBox x:Name="NameBox" FontSize="14" Padding="6" Margin="0,0,0,14" />
+
+            <TextBlock Text="快捷键" Foreground="#AAA" FontSize="12" Margin="0,0,0,4" />
+            <Border x:Name="ComboBorder" Background="#33FFFFFF" CornerRadius="8" Padding="10" Margin="0,0,0,6">
+                <TextBlock x:Name="ComboText" Text="点击下方“录制”后按下组合键" Foreground="White" FontSize="16" HorizontalAlignment="Center" />
+            </Border>
+            <TextBlock x:Name="Hint" Text="支持 Ctrl / Alt / Shift / Win 与任意键，例如 Ctrl+Shift+S" Foreground="#777" FontSize="11" Margin="0,0,0,14" />
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="RecordButton" Content="录制" Width="80" Click="RecordButton_Click" Margin="0,0,8,0" />
+                <Button x:Name="ClearButton" Content="清空" Width="80" Click="ClearButton_Click" Margin="0,0,8,0" />
+                <Button Content="取消" Width="80" IsCancel="True" Margin="0,0,8,0" />
+                <Button Content="保存" Width="80" IsDefault="True" Click="SaveButton_Click" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>
