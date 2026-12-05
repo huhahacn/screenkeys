@@ -19,6 +19,7 @@ public partial class MainWindow : Window
 {
     private readonly ConfigStore _config = new();
     private readonly List<HotkeyBinding> _bindings = new();
+    private ConfigWindow? _configWindow;
     private readonly ShortcutKeyState _shortcutState = new();
     private readonly BackspaceRepeatState _backspaceState = new();
     private readonly DispatcherTimer _backspaceRepeatTimer;
@@ -1337,7 +1338,7 @@ public partial class MainWindow : Window
         Edit(binding);
     }
 
-    private void Edit(HotkeyBinding binding)
+    internal void Edit(HotkeyBinding binding)
     {
         var editor = new HotkeyEditorWindow(binding) { Owner = this };
         if (editor.ShowDialog() == true)
@@ -1347,7 +1348,7 @@ public partial class MainWindow : Window
         }
     }
 
-    private void Rename(HotkeyBinding binding)
+    internal void Rename(HotkeyBinding binding)
     {
         var dialog = new HotkeyEditorWindow(binding, editCombo: false) { Owner = this };
         if (dialog.ShowDialog() == true)
@@ -1357,7 +1358,7 @@ public partial class MainWindow : Window
         }
     }
 
-    private void Delete(HotkeyBinding binding)
+    internal void Delete(HotkeyBinding binding)
     {
         if (MessageBox.Show($"删除按钮「{binding.Name}」？", "ScreenKeys", MessageBoxButton.OKCancel, MessageBoxImage.Question) == MessageBoxResult.OK)
         {
@@ -1367,7 +1368,7 @@ public partial class MainWindow : Window
         }
     }
 
-    private void AddButton_Click(object sender, RoutedEventArgs e)
+    internal void AddButton_Click(object sender, RoutedEventArgs e)
     {
         var binding = new HotkeyBinding { Name = $"按钮 {_bindings.Count + 1}", Combo = "Escape" };
         var editor = new HotkeyEditorWindow(binding) { Owner = this };
@@ -1582,7 +1583,19 @@ public partial class MainWindow : Window
         base.OnClosed(e);
     }
 
-    private void CloseButton_Click(object sender, RoutedEventArgs e) => Close();
+    private void ConfigButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (_configWindow is null || !_configWindow.IsVisible)
+        {
+            _configWindow = new ConfigWindow(this, _bindings) { Owner = this };
+            _configWindow.Closed += (_, _) => _configWindow = null;
+            _configWindow.Show();
+        }
+        else
+        {
+            _configWindow.Activate();
+        }
+    }
 
     private void BeginRecordRegionFlow()
     {
