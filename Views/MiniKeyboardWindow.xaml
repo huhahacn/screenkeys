@@ -11,7 +11,7 @@
         FontFamily="Microsoft YaHei UI"
         KeyDown="Window_KeyDown"
         Closing="Window_Closing">
-    <Border BorderBrush="#44FFFFFF" BorderThickness="1" CornerRadius="12" Padding="12">
+    <Border BorderBrush="#44FFFFFF" BorderThickness="1" CornerRadius="12" Padding="8">
         <StackPanel x:Name="Rows" />
     </Border>
 </Window>

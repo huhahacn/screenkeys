@@ -25,26 +25,30 @@ public partial class MiniKeyboardWindow : Window
     {
         Rows.Children.Clear();
 
-        AddRow(new[] { "Esc", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12" }, small: true);
+        var close = new Button { Content = "\u2715", FontSize = 10, MinWidth = 28, Padding = new Thickness(3), HorizontalAlignment = HorizontalAlignment.Right, ToolTip = "Close" };
+        close.Click += (_, _) => Close();
+        Rows.Children.Add(close);
+
+        AddRow(new[] { "Esc", "!", "@", "#", "$", "%", "^", "&", "*", "(", ")", "F11", "F12" }, small: true);
         AddRow(new[] { "`", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "=", "Backspace" });
-        AddRow(new[] { "Tab", "Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "[", "]", "\\" });
-        AddRow(new[] { "Caps", "A", "S", "D", "F", "G", "H", "J", "K", "L", ";", "'", "Enter" });
-        AddRow(new[] { "Shift", "Z", "X", "C", "V", "B", "N", "M", ",", ".", "/", "Shift" });
+        AddRow(new[] { "Tab", "q", "w", "e", "r", "t", "y", "u", "i", "o", "p", "[", "]", "\\" });
+        AddRow(new[] { "Caps", "a", "s", "d", "f", "g", "h", "j", "k", "l", ";", "'", "Enter" });
+        AddRow(new[] { "Shift", "z", "x", "c", "v", "b", "n", "m", ",", ".", "/" });
         AddRow(new[] { "Ctrl", "Win", "Alt", "Space", "Alt", "Fn", "Ctrl" });
         AddRow(new[] { "PgUp", "PgDn", "Home", "End", "Ins", "Del", "←", "↑", "↓", "→" }, small: true);
     }
 
     private void AddRow(string[] labels, bool small = false)
     {
-        var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 3, 0, 3) };
+        var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 2, 0, 2) };
         foreach (var label in labels)
         {
             var btn = new Button
             {
                 Content = label,
-                MinWidth = small ? 30 : 38,
-                FontSize = small ? 10 : 13,
-                Padding = new Thickness(small ? 4 : 8, 4, small ? 4 : 8, 4),
+                MinWidth = small ? 28 : 34,
+                FontSize = small ? 9 : 12,
+                Padding = new Thickness(small ? 3 : 6, 3, small ? 3 : 6, 3),
                 Tag = label,
             };
             btn.Click += KeyButton_Click;
@@ -133,7 +137,9 @@ public partial class MiniKeyboardWindow : Window
                 {
                     var c = label[0];
                     var shift = _shift ^ _caps;
-                    if (char.IsLetter(c) || char.IsDigit(c))
+                    if ("!@#$%^&*()".Contains(c))
+                        KeyboardSender.SendCharDirect(c);
+                    else if (char.IsLetter(c) || char.IsDigit(c))
                         KeyboardSender.SendChar(shift ? char.ToUpperInvariant(c) : c, shift && char.IsLetter(c));
                     else
                         KeyboardSender.SendChar(c, _shift);

@@ -23,6 +23,7 @@ public partial class MainWindow : Window
     private readonly BackspaceRepeatState _backspaceState = new();
     private readonly DispatcherTimer _backspaceRepeatTimer;
     private bool _suppressBackspaceClick;
+    private bool _suppressEnterClick;
     private DateTime _backspacePressStartUtc;
     private DateTime? _newlinePressStart;
     private Button? _controlWinButton;
@@ -33,7 +34,12 @@ public partial class MainWindow : Window
     private HotkeyBinding? _copyBinding;
     private HotkeyBinding? _pasteBinding;
     private readonly HoldGestureDetector _copyPasteHold;
+    private readonly HoldGestureDetector _keyboardHold;
+    private readonly HoldGestureDetector _enterHold;
+    private Button? _enterButton;
+    private MiniKeyboardWindow? _fullKeyboard;
     private readonly DispatcherTimer _copyBubbleDelayTimer;
+    private readonly DispatcherTimer _enterBubbleDelayTimer;
     private readonly DispatcherTimer _actionBubbleAutoHideTimer;
     private Button? _actionBubbleOwner;
     private Action<bool>? _actionBubbleFace;
@@ -67,11 +73,19 @@ public partial class MainWindow : Window
             SendBackspacePress();
         };
         _copyPasteHold = new HoldGestureDetector(HoldThresholdMs, OnCopyPasteLongPress);
+        _keyboardHold = new HoldGestureDetector(HoldThresholdMs, OnKeyboardLongPress);
+        _enterHold = new HoldGestureDetector(HoldThresholdMs, OnEnterLongPress);
         _copyBubbleDelayTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(BubbleDelayMs) };
         _copyBubbleDelayTimer.Tick += (_, _) =>
         {
             _copyBubbleDelayTimer.Stop();
             ShowPasteBubble();
+        };
+        _enterBubbleDelayTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(BubbleDelayMs) };
+        _enterBubbleDelayTimer.Tick += (_, _) =>
+        {
+            _enterBubbleDelayTimer.Stop();
+            ShowGoBubble();
         };
         _actionBubbleAutoHideTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(ActionBubbleAutoHideMs) };
         _actionBubbleAutoHideTimer.Tick += (_, _) =>
@@ -326,6 +340,7 @@ public partial class MainWindow : Window
         _copyPasteButton = null;
         _copyPasteTriangle = null;
         _copyPasteIcon = null;
+        _enterButton = null;
         _copyBinding = null;
         _pasteBinding = null;
         _mediaButton = null;
@@ -481,9 +496,47 @@ public partial class MainWindow : Window
             MinWidth = 58,
             Content = CreateToggleContent("\uE765"),
         };
-        btn.Click += (_, _) => SetKeyboardPanelExpanded(!_keyboardPanelExpanded);
+        btn.PreviewMouseLeftButtonDown += (_, e) =>
+        {
+            e.Handled = true;
+            _keyboardHold.Begin();
+        };
+        btn.PreviewMouseLeftButtonUp += (_, e) =>
+        {
+            e.Handled = true;
+            if (_keyboardHold.End())
+                SetKeyboardPanelExpanded(!_keyboardPanelExpanded);
+        };
         _keyboardToggleButton = btn;
         return btn;
+    }
+
+    private void OnKeyboardLongPress()
+    {
+        if (_fullKeyboard is not null)
+            return;
+
+        if (_keyboardPanelExpanded)
+            SetKeyboardPanelExpanded(false);
+
+        var kb = new MiniKeyboardWindow
+        {
+            Owner = this,
+            WindowStartupLocation = WindowStartupLocation.Manual,
+        };
+        kb.Closed += (_, _) => _fullKeyboard = null;
+        kb.Loaded += (_, _) =>
+        {
+            var work = SystemParameters.WorkArea;
+            var left = Left + (ActualWidth - kb.ActualWidth) / 2;
+            var top = Top + ActualHeight + 8;
+            if (top + kb.ActualHeight > work.Bottom)
+                top = Top - kb.ActualHeight - 8;
+            kb.Left = Math.Max(work.Left, Math.Min(left, work.Right - kb.ActualWidth));
+            kb.Top = Math.Max(work.Top, top);
+        };
+        _fullKeyboard = kb;
+        kb.Show();
     }
 
     /// <summary>
@@ -570,10 +623,51 @@ public partial class MainWindow : Window
 
     private void CancelCopyPasteHold()
     {
+        _keyboardHold.Cancel();
+        _enterHold.Cancel();
         _copyBubbleDelayTimer.Stop();
+        _enterBubbleDelayTimer.Stop();
         if (!_copyPasteHold.IsArmed)
             return;
         _copyPasteHold.Cancel();
+    }
+
+    private void OnEnterLongPress()
+    {
+        _suppressEnterClick = true;
+        _enterBubbleDelayTimer.Stop();
+        _enterBubbleDelayTimer.Start();
+    }
+
+    private void ShowGoBubble()
+    {
+        if (_enterButton is null)
+            return;
+
+        ShowActionBubble(_enterButton, static _ => { }, CreateGoBubbleButton());
+    }
+
+    private Button CreateGoBubbleButton()
+    {
+        var btn = new Button
+        {
+            Content = new TextBlock
+            {
+                Text = "go",
+                FontSize = 11,
+                Foreground = Brushes.White,
+                HorizontalAlignment = HorizontalAlignment.Center,
+            },
+            ToolTip = "输入 go 并回车",
+        };
+        btn.Click += (_, _) =>
+        {
+            KeyboardSender.SendCharDirect('g');
+            KeyboardSender.SendCharDirect('o');
+            KeyboardSender.SendCombo("Enter");
+            HideActionBubble();
+        };
+        return btn;
     }
 
     /// <summary>浮起气泡里的粘贴按钮：第三个按钮同时切到 ▼ 粘贴态。</summary>
@@ -1046,6 +1140,23 @@ public partial class MainWindow : Window
             Tag = binding,
             MinWidth = 58,
         };
+        if (binding.Combo.Equals("Enter", StringComparison.OrdinalIgnoreCase))
+        {
+            _enterButton = btn;
+            btn.PreviewMouseLeftButtonDown += (_, e) =>
+            {
+                e.Handled = true;
+                _suppressEnterClick = false;
+                _enterHold.Begin();
+            };
+            btn.PreviewMouseLeftButtonUp += (_, e) =>
+            {
+                e.Handled = true;
+                _enterBubbleDelayTimer.Stop();
+                if (!_enterHold.End())
+                    _suppressEnterClick = true;
+            };
+        }
         if (IsControlWinBinding(binding))
         {
             _controlWinButton = btn;
@@ -1068,6 +1179,13 @@ public partial class MainWindow : Window
             btn.PreviewMouseLeftButtonDown += (_, _) => _newlinePressStart = DateTime.UtcNow;
         btn.Click += (_, _) =>
         {
+            if (binding.Combo.Equals("Enter", StringComparison.OrdinalIgnoreCase)
+                && _suppressEnterClick)
+            {
+                _suppressEnterClick = false;
+                return;
+            }
+
             if (_suppressBackspaceClick)
             {
                 _suppressBackspaceClick = false;
