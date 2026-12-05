@@ -62,5 +62,46 @@ public class ConfigStore
         }
     }
 
+    public static void SaveKbdPosition(double left, double top)
+    {
+        var dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ScreenKeys");
+        Directory.CreateDirectory(dir);
+        var filePath = Path.Combine(dir, "kbd-position.json");
+        var json = JsonSerializer.Serialize(new KbdPosition { Left = left, Top = top }, JsonOptions);
+        var tempPath = $"{filePath}.tmp";
+        try
+        {
+            File.WriteAllText(tempPath, json);
+            File.Move(tempPath, filePath, overwrite: true);
+        }
+        finally
+        {
+            if (File.Exists(tempPath)) File.Delete(tempPath);
+        }
+    }
+
+    public static (double Left, double Top)? LoadKbdPosition()
+    {
+        var dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ScreenKeys");
+        var filePath = Path.Combine(dir, "kbd-position.json");
+        try
+        {
+            if (!File.Exists(filePath)) return null;
+            var position = JsonSerializer.Deserialize<KbdPosition>(File.ReadAllText(filePath), JsonOptions);
+            return position?.Left is double left && position.Top is double top ? (left, top) : null;
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"小键盘位置读取失败: {ex.Message}");
+            return null;
+        }
+    }
+
+    private sealed class KbdPosition
+    {
+        public double? Left { get; set; }
+        public double? Top { get; set; }
+    }
+
     public static List<HotkeyBinding> Default() => ShortcutCatalog.Defaults();
 }

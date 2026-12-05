@@ -512,6 +512,11 @@ public partial class MainWindow : Window
             e.Handled = true;
             _keyboardHold.Begin();
         };
+        btn.PreviewMouseRightButtonDown += (_, e) =>
+        {
+            e.Handled = true;
+            OnKeyboardLongPress();
+        };
         btn.PreviewMouseLeftButtonUp += (_, e) =>
         {
             e.Handled = true;
@@ -538,6 +543,22 @@ public partial class MainWindow : Window
         kb.Closed += (_, _) => _fullKeyboard = null;
         kb.Loaded += (_, _) =>
         {
+            var saved = ConfigStore.LoadKbdPosition();
+            if (saved is { } position)
+            {
+                var vsLeft = SystemParameters.VirtualScreenLeft;
+                var vsTop = SystemParameters.VirtualScreenTop;
+                var vsWidth = SystemParameters.VirtualScreenWidth;
+                var vsHeight = SystemParameters.VirtualScreenHeight;
+                kb.Left = kb.ActualWidth <= 0
+                    ? position.Left
+                    : Math.Clamp(position.Left, vsLeft, vsLeft + vsWidth - kb.ActualWidth);
+                kb.Top = kb.ActualHeight <= 0
+                    ? position.Top
+                    : Math.Clamp(position.Top, vsTop, vsTop + vsHeight - kb.ActualHeight);
+                return;
+            }
+
             var work = SystemParameters.WorkArea;
             var left = Left + (ActualWidth - kb.ActualWidth) / 2;
             var top = Top + ActualHeight + 8;
@@ -596,15 +617,12 @@ public partial class MainWindow : Window
             if (wasShortPress)
                 RunCopy();
         };
-
-        var menu = MakeContextMenu(copyBinding, btn);
-        if (pasteBinding is not null)
+        btn.PreviewMouseRightButtonDown += (_, e) =>
         {
-            var editPaste = new MenuItem { Header = "编辑粘贴快捷键…" };
-            editPaste.Click += (_, _) => EditBinding(_pasteBinding);
-            menu.Items.Insert(1, editPaste);
-        }
-        btn.ContextMenu = menu;
+            e.Handled = true;
+            _copyBubbleDelayTimer.Stop();
+            ShowPasteBubble();
+        };
 
         _copyPasteButton = btn;
         _copyPasteTriangle = triangle;
@@ -870,15 +888,11 @@ public partial class MainWindow : Window
             if (wasShortPress)
                 RunScreenshot();
         };
-
-        var menu = MakeContextMenu(screenshotBinding, btn);
-        if (recordBinding is not null)
+        btn.PreviewMouseRightButtonDown += (_, e) =>
         {
-            var editRecord = new MenuItem { Header = "编辑录屏快捷键…" };
-            editRecord.Click += (_, _) => EditBinding(_recordBinding);
-            menu.Items.Insert(1, editRecord);
-        }
-        btn.ContextMenu = menu;
+            e.Handled = true;
+            ShowRecordBubble();
+        };
 
         _mediaButton = btn;
         _mediaTriangle = triangle;
@@ -1157,16 +1171,20 @@ public partial class MainWindow : Window
             _enterButton = btn;
             btn.PreviewMouseLeftButtonDown += (_, e) =>
             {
-                e.Handled = true;
                 _suppressEnterClick = false;
                 _enterHold.Begin();
             };
             btn.PreviewMouseLeftButtonUp += (_, e) =>
             {
-                e.Handled = true;
                 _enterBubbleDelayTimer.Stop();
                 if (!_enterHold.End())
                     _suppressEnterClick = true;
+            };
+            btn.PreviewMouseRightButtonDown += (_, e) =>
+            {
+                e.Handled = true;
+                _enterBubbleDelayTimer.Stop();
+                ShowGoBubble();
             };
         }
         if (IsControlWinBinding(binding))
@@ -1197,6 +1215,11 @@ public partial class MainWindow : Window
                 _newlineAutoFireTimer.Start();
             };
             btn.PreviewMouseLeftButtonUp += (_, _) => _newlineAutoFireTimer.Stop();
+            btn.PreviewMouseRightButtonDown += (_, e) =>
+            {
+                e.Handled = true;
+                KeyboardSender.SendCombo("Enter");
+            };
         }
         btn.Click += (_, _) =>
         {
@@ -1281,7 +1304,6 @@ public partial class MainWindow : Window
                 MessageBox.Show(ex.Message, "ScreenKeys", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         };
-        btn.ContextMenu = MakeContextMenu(binding, btn);
         return btn;
     }
 

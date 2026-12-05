@@ -18,29 +18,64 @@ public partial class MiniKeyboardWindow : Window
     {
         InitializeComponent();
         Build();
+        MouseLeftButtonDown += Window_MouseLeftButtonDown;
         Loaded += (_, _) => WindowStyles.MakeNonActivatable(this);
+    }
+
+    private void Window_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (FindVisualParent<Button>(e.OriginalSource as DependencyObject) is not null)
+            return;
+
+        if (e.ButtonState == MouseButtonState.Pressed)
+        {
+            DragMove();
+            ConfigStore.SaveKbdPosition(Left, Top);
+        }
+    }
+
+    private static T? FindVisualParent<T>(DependencyObject? source) where T : DependencyObject
+    {
+        while (source is not null)
+        {
+            if (source is T match) return match;
+            source = VisualTreeHelper.GetParent(source);
+        }
+        return null;
     }
 
     private void Build()
     {
         Rows.Children.Clear();
 
-        var close = new Button { Content = "\u2715", FontSize = 10, MinWidth = 28, Padding = new Thickness(3), HorizontalAlignment = HorizontalAlignment.Right, ToolTip = "Close" };
+        var close = new Button { Content = "\u2715", FontSize = 10, MinWidth = 28, Padding = new Thickness(3), HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center, Tag = "✕", ToolTip = "Close" };
         close.Click += (_, _) => Close();
-        Rows.Children.Add(close);
 
-        AddRow(new[] { "Esc", "!", "@", "#", "$", "%", "^", "&", "*", "(", ")", "F11", "F12" }, small: true);
+        var firstRow = CreateRow(new[] { "Esc", "!", "@", "#", "$", "%", "^", "&", "*", "(", ")", "F11", "F12" }, small: true);
+        var firstRowGrid = new Grid();
+        firstRowGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        firstRowGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        Grid.SetColumn(firstRow, 0);
+        Grid.SetColumn(close, 1);
+        firstRowGrid.Children.Add(firstRow);
+        firstRowGrid.Children.Add(close);
+        Rows.Children.Add(firstRowGrid);
+
         AddRow(new[] { "`", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "=", "Backspace" });
         AddRow(new[] { "Tab", "q", "w", "e", "r", "t", "y", "u", "i", "o", "p", "[", "]", "\\" });
         AddRow(new[] { "Caps", "a", "s", "d", "f", "g", "h", "j", "k", "l", ";", "'", "Enter" });
-        AddRow(new[] { "Shift", "z", "x", "c", "v", "b", "n", "m", ",", ".", "/" });
-        AddRow(new[] { "Ctrl", "Win", "Alt", "Space", "Alt", "Fn", "Ctrl" });
-        AddRow(new[] { "PgUp", "PgDn", "Home", "End", "Ins", "Del", "←", "↑", "↓", "→" }, small: true);
+        AddRow(new[] { "Shift", "z", "x", "c", "v", "b", "n", "m", ",", ".", "/", "←", "↑", "↓", "→" });
+        AddRow(new[] { "Ctrl", "Win", "Alt", "Space", "Alt", "Fn", "Ctrl", "PgUp", "PgDn", "Home", "End", "Ins", "Del" });
     }
 
     private void AddRow(string[] labels, bool small = false)
     {
-        var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 2, 0, 2) };
+        Rows.Children.Add(CreateRow(labels, small));
+    }
+
+    private StackPanel CreateRow(string[] labels, bool small = false)
+    {
+        var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 1) };
         foreach (var label in labels)
         {
             var btn = new Button
@@ -54,7 +89,7 @@ public partial class MiniKeyboardWindow : Window
             btn.Click += KeyButton_Click;
             row.Children.Add(btn);
         }
-        Rows.Children.Add(row);
+        return row;
     }
 
     private void KeyButton_Click(object sender, RoutedEventArgs e)
@@ -187,6 +222,7 @@ public partial class MiniKeyboardWindow : Window
 
     private void Window_Closing(object? sender, System.ComponentModel.CancelEventArgs e)
     {
+        ConfigStore.SaveKbdPosition(Left, Top);
         _shift = _caps = _ctrl = _alt = false;
     }
 }
