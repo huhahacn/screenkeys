@@ -26,6 +26,7 @@ public partial class MainWindow : Window
     private bool _suppressEnterClick;
     private DateTime _backspacePressStartUtc;
     private DateTime? _newlinePressStart;
+    private bool _newlineAutoFired;
     private Button? _controlWinButton;
     private Button? _keyboardToggleButton;
     private Button? _copyPasteButton;
@@ -39,6 +40,7 @@ public partial class MainWindow : Window
     private Button? _enterButton;
     private MiniKeyboardWindow? _fullKeyboard;
     private readonly DispatcherTimer _copyBubbleDelayTimer;
+    private readonly DispatcherTimer _newlineAutoFireTimer;
     private readonly DispatcherTimer _enterBubbleDelayTimer;
     private readonly DispatcherTimer _actionBubbleAutoHideTimer;
     private Button? _actionBubbleOwner;
@@ -80,6 +82,15 @@ public partial class MainWindow : Window
         {
             _copyBubbleDelayTimer.Stop();
             ShowPasteBubble();
+        };
+        _newlineAutoFireTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(1000) };
+        _newlineAutoFireTimer.Tick += (_, _) =>
+        {
+            _newlineAutoFireTimer.Stop();
+            if (_newlinePressStart is null || _newlineAutoFired)
+                return;
+            _newlineAutoFired = true;
+            KeyboardSender.SendCombo("Enter");
         };
         _enterBubbleDelayTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(BubbleDelayMs) };
         _enterBubbleDelayTimer.Tick += (_, _) =>
@@ -626,6 +637,7 @@ public partial class MainWindow : Window
         _keyboardHold.Cancel();
         _enterHold.Cancel();
         _copyBubbleDelayTimer.Stop();
+        _newlineAutoFireTimer.Stop();
         _enterBubbleDelayTimer.Stop();
         if (!_copyPasteHold.IsArmed)
             return;
@@ -1176,7 +1188,16 @@ public partial class MainWindow : Window
             StopBackspaceRepeat();
         };
         if (binding.Combo.Equals("Shift+Enter", StringComparison.OrdinalIgnoreCase))
-            btn.PreviewMouseLeftButtonDown += (_, _) => _newlinePressStart = DateTime.UtcNow;
+        {
+            btn.PreviewMouseLeftButtonDown += (_, _) =>
+            {
+                _newlinePressStart = DateTime.UtcNow;
+                _newlineAutoFired = false;
+                _newlineAutoFireTimer.Stop();
+                _newlineAutoFireTimer.Start();
+            };
+            btn.PreviewMouseLeftButtonUp += (_, _) => _newlineAutoFireTimer.Stop();
+        }
         btn.Click += (_, _) =>
         {
             if (binding.Combo.Equals("Enter", StringComparison.OrdinalIgnoreCase)
@@ -1231,6 +1252,13 @@ public partial class MainWindow : Window
 
                 if (binding.Combo.Equals("Shift+Enter", StringComparison.OrdinalIgnoreCase))
                 {
+                    if (_newlineAutoFired)
+                    {
+                        _newlineAutoFired = false;
+                        _newlinePressStart = null;
+                        return;
+                    }
+
                     // 松开时按住时长判定：<0.5s 换行（Shift+Enter），≥0.5s 普通回车（Enter）
                     var duration = _newlinePressStart is { } start
                         ? (DateTime.UtcNow - start).TotalMilliseconds
