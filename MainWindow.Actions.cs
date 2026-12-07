@@ -294,7 +294,11 @@ public partial class MainWindow
     {
         UpdateRecordButtonState();
         RecordingElapsedText.Text = "00:00";
-        RecordingControlPanel.Visibility = Visibility.Visible;
+        if (!AnyPanelVisible)
+            SetExpansionDirection(
+                ShouldExpandDownward(MeasureExpandHeight(RecordingControlPanel, RecordingControlHost)));
+        _recordingVisible = true;
+        PreserveBarPosition(() => RecordingControlPanel.Visibility = Visibility.Visible);
         UpdateLayout();
         PositionRecordingControlPanel();
         _recordingTimer.Start();
@@ -320,7 +324,9 @@ public partial class MainWindow
     private void StopRecordingAndSave()
     {
         _recordingTimer.Stop();
-        RecordingControlPanel.Visibility = Visibility.Collapsed;
+        _recordingVisible = false;
+        PreserveBarPosition(() => RecordingControlPanel.Visibility = Visibility.Collapsed);
+        ResetExpansionDirectionIfIdle();
 
         var (path, duration) = RecorderService.Stop();
         UpdateRecordButtonState();

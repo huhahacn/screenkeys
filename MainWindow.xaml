@@ -1,4 +1,4 @@
-﻿<Window x:Class="ScreenKeys.MainWindow"
+<Window x:Class="ScreenKeys.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="ScreenKeys"
@@ -10,8 +10,17 @@
         ResizeMode="NoResize"
         SizeToContent="WidthAndHeight"
         FontFamily="Microsoft YaHei UI">
-    <StackPanel x:Name="RootLayout" Orientation="Vertical">
+    <!-- 行号由代码按展开方向重排：向上展开时横条在第 3 行，向下展开时在第 0 行 -->
+    <Grid x:Name="RootLayout">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
         <Border x:Name="KeyboardPanel"
+                Grid.Row="0"
                 HorizontalAlignment="Left"
                 Background="#CC1B1B1F"
                 CornerRadius="16"
@@ -41,6 +50,7 @@
         </Border>
 
         <Border x:Name="RecordingControlPanel"
+                Grid.Row="1"
                 HorizontalAlignment="Center"
                 Background="#CC1B1B1F"
                 CornerRadius="16"
@@ -49,7 +59,7 @@
                 Padding="12,6"
                 Margin="0,0,0,8"
                 Visibility="Collapsed">
-            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <StackPanel x:Name="RecordingControlHost" Orientation="Horizontal" VerticalAlignment="Center">
                 <Ellipse Width="10" Height="10" Fill="#E53935" Margin="0,0,8,0" VerticalAlignment="Center" />
                 <TextBlock x:Name="RecordingElapsedText"
                            Text="00:00"
@@ -65,6 +75,7 @@
         </Border>
 
         <Border x:Name="ActionBubble"
+                Grid.Row="2"
                 HorizontalAlignment="Left"
                 Background="#CC1B1B1F"
                 CornerRadius="16"
@@ -84,7 +95,9 @@
                         MouseLeftButtonDown="Toolbar_MouseLeftButtonDown" />
         </Border>
 
-        <Border Background="#CC1B1B1F"
+        <Border x:Name="BarBorder"
+                Grid.Row="3"
+                Background="#CC1B1B1F"
                 CornerRadius="16"
                 BorderBrush="#44FFFFFF"
                 BorderThickness="1"
@@ -115,14 +128,19 @@
                             VerticalAlignment="Center"
                             Margin="8,0" />
 
-                <!-- 右端帽：关闭键嵌在里面，hover 点亮 -->
+                <!-- 右端帽：与左端帽同款端帽，齿轮用同一套扁平字形样式 -->
                 <Border Grid.Column="2"
                         Background="#22FFFFFF"
                         CornerRadius="0,15,15,0"
-                        Padding="4,0">
-                    <Button x:Name="CloseButton" Content="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="16" Width="36" ToolTip="配置" Click="ConfigButton_Click" />
+                        Padding="0">
+                    <Button x:Name="CloseButton"
+                            Style="{StaticResource CapGlyphButton}"
+                            Content="&#xE713;"
+                            FontFamily="Segoe MDL2 Assets"
+                            ToolTip="配置"
+                            Click="ConfigButton_Click" />
                 </Border>
             </Grid>
         </Border>
-    </StackPanel>
+    </Grid>
 </Window>

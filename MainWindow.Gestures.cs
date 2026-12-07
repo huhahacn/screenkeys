@@ -145,18 +145,23 @@ public partial class MainWindow
 
         if (!_actionBubbleVisible)
         {
+            // 仅当此刻没有其他面板时才能重新挑展开方向
+            if (!AnyPanelVisible)
+                SetExpansionDirection(
+                    ShouldExpandDownward(MeasureExpandHeight(ActionBubble, ActionBubbleHost)));
+
             _actionBubbleVisible = true;
-            ActionBubble.Visibility = Visibility.Visible;
+            PreserveBarPosition(() => ActionBubble.Visibility = Visibility.Visible);
         }
 
         PositionActionBubbleAnchor();
         ActionBubble.Opacity = 0;
-        ActionBubbleTransform.Y = -6;
+        ActionBubbleTransform.Y = _panelHiddenOffset;
         var duration = TimeSpan.FromMilliseconds(150);
         ActionBubble.BeginAnimation(UIElement.OpacityProperty,
             new DoubleAnimation(0, 1, duration) { EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut } });
         ActionBubbleTransform.BeginAnimation(TranslateTransform.YProperty,
-            new DoubleAnimation(-6, 0, duration) { EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut } });
+            new DoubleAnimation(_panelHiddenOffset, 0, duration) { EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut } });
     }
 
     /// <summary>收起气泡，宿主按钮回到默认外观（▲ 复制 / ▲ 截图）。</summary>
@@ -176,9 +181,13 @@ public partial class MainWindow
 
         if (immediate)
         {
-            ActionBubble.Opacity = 0;
-            ActionBubbleTransform.Y = -6;
-            ActionBubble.Visibility = Visibility.Collapsed;
+            PreserveBarPosition(() =>
+            {
+                ActionBubble.Opacity = 0;
+                ActionBubbleTransform.Y = _panelHiddenOffset;
+                ActionBubble.Visibility = Visibility.Collapsed;
+            });
+            ResetExpansionDirectionIfIdle();
             return;
         }
 
@@ -186,12 +195,14 @@ public partial class MainWindow
         var fade = new DoubleAnimation(1, 0, duration) { EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut } };
         fade.Completed += (_, _) =>
         {
-            if (!_actionBubbleVisible)
-                ActionBubble.Visibility = Visibility.Collapsed;
+            if (_actionBubbleVisible)
+                return;
+            PreserveBarPosition(() => ActionBubble.Visibility = Visibility.Collapsed);
+            ResetExpansionDirectionIfIdle();
         };
         ActionBubble.BeginAnimation(UIElement.OpacityProperty, fade);
         ActionBubbleTransform.BeginAnimation(TranslateTransform.YProperty,
-            new DoubleAnimation(0, -6, duration) { EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut } });
+            new DoubleAnimation(0, _panelHiddenOffset, duration) { EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut } });
     }
 
     /// <summary>气泡里那颗「粘贴」按钮。</summary>

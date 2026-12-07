@@ -55,7 +55,10 @@ public partial class MainWindow : Window
     private HotkeyBinding? _screenshotBinding;
     private HotkeyBinding? _recordBinding;
     private bool _keyboardPanelExpanded;
-    private double _bottomEdge;
+    private bool _recordingVisible;
+    private double _barTopEdge = double.NaN;
+    private bool _expandDownward;
+    private double _panelHiddenOffset = -6;
     private bool _adjustingPosition;
     private readonly DispatcherTimer _recordingTimer;
     private DateTime _recordingUiStartUtc;
@@ -140,7 +143,7 @@ public partial class MainWindow : Window
         LocationChanged += (_, _) =>
         {
             if (_adjustingPosition || ActualHeight <= 0) return;
-            _bottomEdge = Top + ActualHeight;
+            CaptureBarEdge();
         };
         SizeChanged += (_, _) =>
         {
@@ -205,14 +208,36 @@ public partial class MainWindow : Window
         var height = ActualHeight > 0 ? ActualHeight : 51;
         Left = wa.Left + (wa.Width - width) / 2;
         Top = wa.Bottom - height - 16;
+        CaptureBarEdge();
         AppendRecordRegionLog($"reposition: Left={Left:F3} Top={Top:F3}");
+    }
+
+    /// <summary>横条在根布局内部的纵向偏移（横条在第几行、上方面板多高）。</summary>
+    private double BarOffset =>
+        BarBorder.TransformToAncestor(RootLayout).Transform(new Point(0, 0)).Y;
+
+    /// <summary>横条在屏幕上的顶边。</summary>
+    private double BarScreenTop()
+    {
+        RootLayout.UpdateLayout();
+        return Top + BarOffset;
+    }
+
+    /// <summary>记住横条当前位置，作为后续窗口长高/变矮时的锚点。</summary>
+    private void CaptureBarEdge()
+    {
+        if (RootLayout.ActualHeight <= 0)
+            return;
+
+        _barTopEdge = Top + BarOffset;
     }
 
     private void ReassertBottomAndAnchor()
     {
-        if (_bottomEdge > 0 && ActualHeight > 0)
+        // 无论向上还是向下展开，都以“横条保持在原位置”为准，窗口往另一侧生长
+        if (RootLayout.ActualHeight > 0 && !double.IsNaN(_barTopEdge))
         {
-            var target = _bottomEdge - ActualHeight;
+            var target = _barTopEdge - BarOffset;
             if (Math.Abs(target - Top) > 0.01)
             {
                 _adjustingPosition = true;
@@ -223,7 +248,108 @@ public partial class MainWindow : Window
 
         PositionKeyboardPanelAnchor();
         PositionActionBubbleAnchor();
-        AppendRecordRegionLog($"reassert h={ActualHeight:F3} top={Top:F3}");
+        AppendRecordRegionLog($"reassert h={ActualHeight:F3} top={Top:F3} down={_expandDownward}");
+    }
+
+    /// <summary>该面板当前占的位置是否在最下面（第 3 行），决定它要不要留出底部间隙。</summary>
+    private static int BottomGap(FrameworkElement element) => Grid.GetRow(element) == 3 ? 0 : PanelGap;
+
+    /// <summary>改布局（面板显隐 / 展开方向）期间把横条钉在原地，避免它跳一下。</summary>
+    private void PreserveBarPosition(Action change)
+    {
+        if (ActualHeight <= 0)
+        {
+            change();
+            return;
+        }
+
+        var barTopBefore = BarScreenTop();
+        change();
+        RootLayout.UpdateLayout();
+
+        var target = barTopBefore - BarOffset;
+        if (Math.Abs(target - Top) > 0.01)
+        {
+            _adjustingPosition = true;
+            try { Top = target; }
+            finally { _adjustingPosition = false; }
+        }
+
+        _barTopEdge = barTopBefore;
+    }
+
+    /// <summary>当前没有任何面板展開。</summary>
+    private bool AnyPanelVisible => _keyboardPanelExpanded || _actionBubbleVisible || _recordingVisible;
+
+    /// <summary>估算面板展开后向上会占的高度（含与横条之间的间隙）。</summary>
+    private static double MeasureExpandHeight(Border panel, FrameworkElement content)
+    {
+        content.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        return content.DesiredSize.Height
+               + panel.Padding.Top + panel.Padding.Bottom
+               + panel.BorderThickness.Top + panel.BorderThickness.Bottom
+               + PanelGap;
+    }
+
+    /// <summary>向上展开会把内容顶出屏幕顶部时，改为向下展开。</summary>
+    private bool ShouldExpandDownward(double growthHeight)
+    {
+        var workArea = SystemParameters.WorkArea;
+        var barHeight = BarBorder.ActualHeight > 0 ? BarBorder.ActualHeight : 50;
+        var topSpace = Top - workArea.Top;                              // 横条上方还能放下多少
+        var bottomSpace = workArea.Bottom - (Top + barHeight);           // 横条下方还能放下多少
+
+        // 默认向上；上方放不下就把内容放到下方；两边都不够时选空间大的一边
+        if (topSpace >= growthHeight)
+            return false;
+        if (bottomSpace >= growthHeight)
+            return true;
+        return bottomSpace > topSpace;
+    }
+
+    /// <summary>切换面板排列方向：横条在下、面板向上长（默认），或横条在上、面板向下长。</summary>
+    private void SetExpansionDirection(bool downward)
+    {
+        if (_expandDownward == downward)
+            return;
+
+        PreserveBarPosition(() =>
+        {
+            _expandDownward = downward;
+            Grid.SetRow(KeyboardPanel, downward ? 3 : 0);
+            Grid.SetRow(RecordingControlPanel, downward ? 2 : 1);
+            Grid.SetRow(ActionBubble, downward ? 1 : 2);
+            Grid.SetRow(BarBorder, downward ? 0 : 3);
+
+            foreach (var panel in new FrameworkElement[] { KeyboardPanel, RecordingControlPanel, ActionBubble, BarBorder })
+                panel.Margin = new Thickness(panel.Margin.Left, 0, 0, BottomGap(panel));
+        });
+
+        // 动画从哪一侧浮起来：向上展开从下往上，向下展开从上往下
+        var origin = downward ? new Point(0.5, 0) : new Point(0.5, 1);
+        KeyboardPanel.RenderTransformOrigin = origin;
+        ActionBubble.RenderTransformOrigin = origin;
+        _panelHiddenOffset = downward ? 6 : -6;
+
+        if (!_keyboardPanelExpanded)
+            KeyboardPanelTransform.Y = _panelHiddenOffset;
+        if (!_actionBubbleVisible)
+            ActionBubbleTransform.Y = _panelHiddenOffset;
+
+        AppendRecordRegionLog($"expansion-direction down={downward}");
+    }
+
+    /// <summary>完全收起（含淡出动画结束）后回到默认（向上）排列，下次展开重新检测。</summary>
+    private void ResetExpansionDirectionIfIdle()
+    {
+        if (_keyboardPanelExpanded)
+            return;
+        if (ActionBubble.Visibility == Visibility.Visible)
+            return;
+        if (RecordingControlPanel.Visibility == Visibility.Visible)
+            return;
+
+        SetExpansionDirection(false);
     }
 
     private void PositionPanelAnchor(Border panel, Button toggleButton)
@@ -250,7 +376,7 @@ public partial class MainWindow : Window
         var maxLeft = Math.Max(0, anchorWidth - panelWidth);
         left = Math.Clamp(left, 0, maxLeft);
 
-        panel.Margin = new Thickness(left, 0, 0, 8);
+        panel.Margin = new Thickness(left, 0, 0, BottomGap(panel));
 
         if (panel.Visibility == Visibility.Visible)
         {
@@ -303,14 +429,46 @@ public partial class MainWindow : Window
             return;
 
         if (e.ButtonState == MouseButtonState.Pressed)
+        {
             DragMove();
+            ReevaluateExpansionAfterDrag();
+        }
     }
 
     private void Toolbar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
         if (IsMouseEventFromButton(e.OriginalSource)) return;
         if (e.ButtonState == MouseButtonState.Pressed)
+        {
             DragMove();
+            ReevaluateExpansionAfterDrag();
+        }
+    }
+
+    /// <summary>拖到屏幕边缘后，已展开的面板若被裁掉就翻到另一侧展开。</summary>
+    private void ReevaluateExpansionAfterDrag()
+    {
+        if (ActualHeight <= 0 || !AnyPanelVisible)
+            return;
+
+        var workArea = SystemParameters.WorkArea;
+        var barTop = BarScreenTop();
+        var barHeight = BarBorder.ActualHeight > 0 ? BarBorder.ActualHeight : 50;
+        var panelsHeight = Math.Max(0, ActualHeight - barHeight) + PanelGap;
+
+        if (_expandDownward)
+        {
+            // 向下展开被屏幕底部裁掉，且上方放得下 → 翻回向上
+            if (Top + ActualHeight > workArea.Bottom + 0.5
+                && barTop - panelsHeight >= workArea.Top)
+                SetExpansionDirection(false);
+        }
+        else if (barTop - panelsHeight < workArea.Top
+                 && workArea.Bottom - (barTop + barHeight) >= panelsHeight)
+        {
+            // 向上展开被屏幕顶部裁掉，且下方放得下 → 改向下
+            SetExpansionDirection(true);
+        }
     }
 
     private void CollapseAllPanels()
@@ -318,6 +476,7 @@ public partial class MainWindow : Window
         if (_keyboardPanelExpanded)
             SetKeyboardPanelExpanded(false);
         HideActionBubble();
+        ResetExpansionDirectionIfIdle();
     }
 
     /// <summary>斜杠按钮的组合标识：点击时依次输入 空格 → 斜杠。</summary>
@@ -338,31 +497,45 @@ public partial class MainWindow : Window
     /// <summary>动作气泡无人操作时自动收起的时长。</summary>
     private const int ActionBubbleAutoHideMs = 4000;
 
+    /// <summary>面板与横条之间、以及相邻面板之间的间距。</summary>
+    private const int PanelGap = 8;
+
     private void SetKeyboardPanelExpanded(bool expanded)
     {
         if (!expanded && _keyboardPanelExpanded)
             StopBackspaceRepeat();
 
+        // 先记下“还有其他面板吗”，下面会先把自己的状态标志改掉
+        var othersVisible = _actionBubbleVisible || _recordingVisible || _keyboardPanelExpanded;
         _keyboardPanelExpanded = expanded;
 
         if (!expanded)
         {
-            KeyboardPanel.BeginAnimation(UIElement.OpacityProperty, null);
-            KeyboardPanelTransform.BeginAnimation(TranslateTransform.YProperty, null);
-            KeyboardPanel.Opacity = 0;
-            KeyboardPanelTransform.Y = -6;
-            KeyboardPanel.Visibility = Visibility.Collapsed;
+            PreserveBarPosition(() =>
+            {
+                KeyboardPanel.BeginAnimation(UIElement.OpacityProperty, null);
+                KeyboardPanelTransform.BeginAnimation(TranslateTransform.YProperty, null);
+                KeyboardPanel.Opacity = 0;
+                KeyboardPanelTransform.Y = _panelHiddenOffset;
+                KeyboardPanel.Visibility = Visibility.Collapsed;
+            });
+            ResetExpansionDirectionIfIdle();
         }
         else
         {
-            KeyboardPanel.Visibility = Visibility.Visible;
+            // 只有当前没有任何面板时才能重新挑展开方向（已展开的布局不能中途翻面）
+            if (!othersVisible)
+                SetExpansionDirection(
+                    ShouldExpandDownward(MeasureExpandHeight(KeyboardPanel, PanelButtonsHost)));
+
+            PreserveBarPosition(() => KeyboardPanel.Visibility = Visibility.Visible);
             KeyboardPanel.Opacity = 0;
-            KeyboardPanelTransform.Y = -6;
+            KeyboardPanelTransform.Y = _panelHiddenOffset;
             var duration = TimeSpan.FromMilliseconds(150);
             KeyboardPanel.BeginAnimation(UIElement.OpacityProperty,
                 new DoubleAnimation(0, 1, duration) { EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut } });
             KeyboardPanelTransform.BeginAnimation(TranslateTransform.YProperty,
-                new DoubleAnimation(-6, 0, duration) { EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut } });
+                new DoubleAnimation(_panelHiddenOffset, 0, duration) { EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut } });
         }
 
         if (_keyboardToggleButton is not null)
